@@ -10,3 +10,4 @@ openpyxl
 numpy
 scikit-learn
 sentence-transformers
+httpx

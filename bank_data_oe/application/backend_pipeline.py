@@ -1,7 +1,6 @@
-"""Menjalankan pipeline AI terhadap data historis yang diambil dari backend."""
 from typing import Any
 
-from bank_data_oe.application.pipeline import process_historical_oe, process_items
+from bank_data_oe.application.pipeline import process_historical_oe
 from bank_data_oe.infrastructure.backend_client import BackendBankDataOEClient
 
 

@@ -4,6 +4,7 @@ from typing import List, Optional
 from fastapi import FastAPI, UploadFile, File, Form, Header, HTTPException, Depends
 from pydantic import BaseModel
 from googleapiclient.errors import HttpError
+from bank_data_oe.api.router import router as bank_data_oe_router
 
 from gdrive_router import process_gdrive_document
 from extract_pdf import extract_form_a5_bytes
@@ -17,6 +18,11 @@ API_KEY = os.getenv("PRISM_AI_API_KEY", "prism-secret-key-2026")
 def verify_api_key(x_api_key: str = Header(...)):
     if x_api_key != API_KEY:
         raise HTTPException(status_code=401, detail="API Key tidak valid.")
+
+    app.include_router(
+    bank_data_oe_router,
+    dependencies=[Depends(verify_api_key)]
+)
 
 # --- 1. Ekstraksi via Link Google Drive ---
 class GDriveRequest(BaseModel):
