@@ -19,7 +19,7 @@ def verify_api_key(x_api_key: str = Header(...)):
     if x_api_key != API_KEY:
         raise HTTPException(status_code=401, detail="API Key tidak valid.")
 
-    app.include_router(
+app.include_router(
     bank_data_oe_router,
     dependencies=[Depends(verify_api_key)]
 )
