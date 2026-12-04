@@ -7,3 +7,6 @@ pdfplumber
 google-api-python-client
 google-auth
 openpyxl
+numpy
+scikit-learn
+sentence-transformers
